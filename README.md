@@ -1,38 +1,89 @@
-# 维拉球迷图文助手 · 从零到上线的完整开发实录
+<div align="center">
 
-> 一个微信原生小程序的真实开发全过程：需求取舍、架构设计、云函数踩坑、审核申诉、迭代运营。
-> 本文为**脱敏版**，所有账号标识、密钥、真实路径、个人信息均已替换为占位符。
+# 维拉球迷图文助手
 
-一个面向中文阿斯顿维拉球迷的资讯聚合小程序。不含站内播放、不含在线交易，只做「图文卡片 + 原文外链 + 中文翻译」，把官网、媒体、看台内容聚到一个入口。
+**Aston Villa · 从零到上线的完整开发实录**
+
+一个微信原生小程序的真实开发全过程：需求取舍、架构设计、云函数踩坑、审核申诉、迭代运营。
+
+> 把俱乐部官网、主流媒体、看台内容聚到一个入口 —— 图文卡片 + 原文外链 + 中文翻译。
+> **非官方球迷站**，队徽与内容版权归各权利方所有。
+
+![围巾概念图](docs/assets/scarf.jpg)
+
+</div>
 
 ---
 
-## 快速了解
+## 一眼看懂
 
 | 项 | 内容 |
 |---|---|
 | 形态 | 微信原生小程序（WXML / WXSS / JS） |
 | 后端 | 微信云开发，9 个云函数 + 云数据库缓存 |
-| 频道 | 首页 / 资讯 / 赛事 / 看点 / 官网（5 个 tabBar） |
+| 频道 | 首页 / 媒体 / 赛事 / 看点 / 官网（5 个 tabBar） |
 | 分包 | `pkgVilla` 8 个二级页面 |
-| 内容源 | 俱乐部官网、主流体育媒体 RSS/HTML、公开视频平台索引 |
-| 版本节奏 | 从 v1.0.0 迭代到 v1.9.67，其中 v1.9.0 起稳定上线 |
+| 内容源 | 俱乐部官网、主流体育媒体 RSS/HTML、公开内容索引 |
+| 版本节奏 | 从 v1.0.0 迭代到 v1.9.67，v1.9.0 起稳定上线 |
 | 工程化 | 500+ 项自检脚本 + 多组专项回归测试 |
-
-> ⚠️ 本站为**非官方球迷站**，队徽与内容版权归各权利方所有，聚合展示不等于授权。
 
 ---
 
-## 目录
+## 界面一览
 
-- [背景与产品取舍](docs/01-background.md) — 为什么做、砍掉什么、5 个频道的由来
-- [技术架构](docs/02-architecture.md) — 云函数清单、数据流、缓存与降级策略
-- [开发时间线](docs/03-timeline.md) — 从注册到上线的关键节点与版本脉络
-- [踩坑与解法](docs/04-pitfalls.md) — 超时、风控、解析、图片、分享等真实故障复盘
-- [内容治理](docs/05-content-governance.md) — 噪音过滤、博彩话术、同名误收、审核口径
-- [测试与工程化](docs/06-engineering.md) — 自检脚本、回归测试、部署流程
-- [审核合规实战](docs/07-compliance.md) — 类目资质、备案、申诉、隐私指引
-- [经验总结](docs/08-lessons.md) — 可复用的方法论
+**首页** · 冠军荣誉 + 下一场对阵倒计时
+
+![首页](docs/assets/screen-home.png)
+
+<table>
+  <tr>
+    <td width="50%" align="center"><b>媒体报道 · 浅色阅读模式</b><br/><img src="docs/assets/screen-light.jpg" width="240"/></td>
+    <td width="50%" align="center"><b>赛事 · 队员名单</b><br/><img src="docs/assets/screen-squad.jpg" width="240"/></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><b>官网 · 官网与球迷入口</b><br/><img src="docs/assets/screen-official.jpg" width="240"/></td>
+    <td width="50%" align="center"><b>设计概念稿</b><br/><img src="docs/assets/stadium.jpg" width="240"/></td>
+  </tr>
+</table>
+
+**新增功能速览**
+
+- 🌗 **浅色阅读模式** —— 媒体报道、官网全文五个页面一键切换天蓝底黑字，默认深色
+- 👤 **球员资料页** —— 赛事页队员名单点进去看号码、位置、国籍、赛季数据，中文简介译一次即固定
+- 📰 **官网 / 邮报全文** —— 首页三条官网 + 伯明翰邮报直连全文页，AI 分轮续译、看过的稿子固定中文
+- ⏱ **下一场倒计时** —— 首页常驻，切页面回来继续走
+
+---
+
+## 视觉概念稿
+
+从围巾、帽子到徽章与球场，四张概念图构成小程序的视觉底色。
+
+<table>
+  <tr>
+    <td width="25%" align="center"><img src="docs/assets/scarf.jpg" width="160"/><br/>围巾</td>
+    <td width="25%" align="center"><img src="docs/assets/cap.jpg" width="160"/><br/>帽子</td>
+    <td width="25%" align="center"><img src="docs/assets/badge.jpg" width="160"/><br/>徽章</td>
+    <td width="25%" align="center"><img src="docs/assets/stadium.jpg" width="160"/><br/>球场</td>
+  </tr>
+</table>
+
+---
+
+## 开发实录目录
+
+每一篇都是一段真实踩过的坑，点开细看。
+
+| 章节 | 讲什么 |
+|---|---|
+| [01 · 背景与产品取舍](docs/01-background.md) | 为什么做、砍掉什么、5 个频道的由来 |
+| [02 · 技术架构](docs/02-architecture.md) | 云函数清单、数据流、缓存与降级策略 |
+| [03 · 开发时间线](docs/03-timeline.md) | 从注册到上线的关键节点与版本脉络 |
+| [04 · 踩坑与解法](docs/04-pitfalls.md) | 超时、风控、解析、图片、分享等真实故障复盘 |
+| [05 · 内容治理](docs/05-content-governance.md) | 噪音过滤、博彩话术、同名误收、审核口径 |
+| [06 · 测试与工程化](docs/06-engineering.md) | 自检脚本、回归测试、部署流程 |
+| [07 · 审核合规实战](docs/07-compliance.md) | 类目资质、备案、申诉、隐私指引 |
+| [08 · 经验总结](docs/08-lessons.md) | 可复用的方法论 |
 
 ---
 
