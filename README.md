@@ -57,6 +57,47 @@
 - 📜 **球队故事配图** —— 1874 建队 → 1982 欧冠 → 2026 欧联夺冠，官方配图时间线
 - ⏱ **下一场倒计时** —— 首页常驻，切页面回来继续走
 
+**十二月迭代 · 图文速览**（点图看对应复盘）：
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#一外媒全文与翻译四天打通一条链路">外媒全文阅读页</a></b><br/>
+      <a href="docs/09-december-iteration.md#一外媒全文与翻译四天打通一条链路"><img src="docs/assets/dec-extdetail.jpg" width="150"/></a><br/>
+      天空体育稿 · 预翻译打开即中文
+    </td>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#二内容源与展示扩张">媒体列表页</a></b><br/>
+      <a href="docs/09-december-iteration.md#二内容源与展示扩张"><img src="docs/assets/dec-news.jpg" width="150"/></a><br/>
+      多源聚合 · 出口过滤链后的结果
+    </td>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#球场全景">球场全景</a></b><br/>
+      <a href="docs/09-december-iteration.md#球场全景"><img src="docs/assets/dec-panorama.jpg" width="150"/></a><br/>
+      15 个区域实拍 · 全屏滑动看图
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#票务座位图">票务座位图</a></b><br/>
+      <a href="docs/09-december-iteration.md#票务座位图"><img src="docs/assets/dec-seat.jpg" width="150"/></a><br/>
+      3D 视角 · 双指缩放与看台切换
+    </td>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#十页面效果一览">球队故事页</a></b><br/>
+      <a href="docs/09-december-iteration.md#十页面效果一览"><img src="docs/assets/dec-story.jpg" width="150"/></a><br/>
+      1874 → 1982 → 2026 官方配图时间线
+    </td>
+    <td width="33%" align="center">
+      <b><a href="docs/09-december-iteration.md#十页面效果一览">看点列表页</a></b><br/>
+      <a href="docs/09-december-iteration.md#十页面效果一览"><img src="docs/assets/dec-watch.jpg" width="150"/></a><br/>
+      球员名单当搜索词后的内容池
+    </td>
+  </tr>
+</table>
+
+> 截图来自开发者工具模拟器，已裁去状态栏与调试残留；队徽与媒体内容版权归各权利方所有。
+
 ---
 
 ## 视觉概念稿
