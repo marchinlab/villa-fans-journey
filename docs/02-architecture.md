@@ -6,7 +6,8 @@
 ┌─────────────────────────────────────────────────────┐
 │  微信客户端（小程序）                                  │
 │  主包：5 个 tabBar 页 + 公共组件                       │
-│  分包 pkgVilla：详情 / 列表 / 赛事 / 管理 / 关于 等 8 页 │
+│  分包 pkgVilla：详情 / 列表 / 座位视角 等                │
+│  分包 pkgPano：球场全景 / 球队故事 + 历史图集            │
 └───────────────┬─────────────────────────────────────┘
                 │ wx.cloud.callFunction
                 ▼
@@ -40,11 +41,15 @@ project/
 │   ├── match/       # 赛事：四梯队
 │   ├── watch/       # 看点：四分类 + 清单管理入口
 │   └── official/    # 官网：三栏目
-├── pkgVilla/                          # 分包
+├── pkgVilla/                          # 分包：详情与工具
 │   ├── news-detail/ news-list/
 │   ├── video-detail/ official-detail/ player-detail/
-│   ├── standings-full/ club-story/ profile/
+│   ├── standings-full/ seat-view/ profile/
 │   └── bv-admin/ about/
+├── pkgPano/                           # 分包：球场内容
+│   ├── panorama/                      # 15 区域实拍图集
+│   ├── club-story/                    # 球队故事 + 维拉公园
+│   └── venue-assets/                  # 历史照片
 ├── components/
 │   ├── team-badge/ player-avatar/ news-card/ reels-card/
 ├── cloudfunctions/                    # 9 个云函数
@@ -82,9 +87,10 @@ project/
 ### 官网全文与翻译
 
 1. `officialFeed` 用特制 UA 抓官网/邮报文章页
-2. 正文存 `official_detail`，md5(url) 作文档 ID，全局复用
+2. 正文存 `official_detail`，md5(url) 作文档 ID；**常驻滚动页改用「URL + 当期标题」做键**，避免多期内容串稿
 3. `aiTranslate` 分轮翻译，未译完先显示英文；译过的段落永久缓存
-4. 球员简介复用同一套 `official_detail` 缓存——只要有人打开翻译过一次，后续用户直接看中文
+4. 后台预翻译定时器提前译好新稿（含球员简介），打开即中文，不用等用户点开
+5. 球员简介复用同一套 `official_detail` 缓存——只要有人打开翻译过一次，后续用户直接看中文
 
 ### 图片处理
 
